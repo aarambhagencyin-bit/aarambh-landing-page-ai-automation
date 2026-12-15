@@ -737,14 +737,58 @@ document.querySelectorAll(".form-wa-direct-btn").forEach((btn) => {
 
 // 7. STICKY MOBILE BOTTOM BAR (below 1024px; hidden until hero ends and while #form is on screen)
 (function initStickyBar() {
+  const SLOTS_LEFT = 2;
   const bar = $("sticky-bar");
   const heroEl = $("hero");
   const formEl = $("form");            // the bottom form section
-  const stickyWa = $("sticky-wa-btn");
-  if (stickyWa) {
-    stickyWa.href = buildWhatsAppUrl();
-    stickyWa.onclick = () => fireLeadPixel("WhatsApp_Sticky_Click");
+  const stickyCountdown = $("sticky-countdown");
+  const stickyUrgencySep = $("sticky-urgency-sep");
+  const stickySlots = $("sticky-slots");
+
+  if (stickySlots) {
+    stickySlots.textContent = `Only ${SLOTS_LEFT} ${SLOTS_LEFT === 1 ? "slot" : "slots"} left`;
   }
+
+  if (stickyCountdown) {
+    const STORAGE_KEY = "aarambh_sticky_5m_end";
+    const DURATION_MS = 5 * 60 * 1000;
+    let endTime = 0;
+
+    try {
+      const saved = parseInt(sessionStorage.getItem(STORAGE_KEY) || "", 10);
+      if (Number.isFinite(saved) && saved > 0) {
+        endTime = saved;
+      } else {
+        endTime = Date.now() + DURATION_MS;
+        sessionStorage.setItem(STORAGE_KEY, String(endTime));
+      }
+    } catch (err) {
+      endTime = Date.now() + DURATION_MS;
+    }
+
+    let timerId = null;
+    function renderCountdown() {
+      const remainingSec = Math.max(0, Math.ceil((endTime - Date.now()) / 1000));
+      if (remainingSec <= 0) {
+        stickyCountdown.hidden = true;
+        if (stickyUrgencySep) stickyUrgencySep.hidden = true;
+        if (timerId) {
+          clearInterval(timerId);
+          timerId = null;
+        }
+        return;
+      }
+      const mins = String(Math.floor(remainingSec / 60)).padStart(2, "0");
+      const secs = String(remainingSec % 60).padStart(2, "0");
+      stickyCountdown.textContent = `${mins}:${secs}`;
+    }
+
+    renderCountdown();
+    if (endTime > Date.now()) {
+      timerId = setInterval(renderCountdown, 1000);
+    }
+  }
+
   if (!bar || !heroEl) return;
 
   let mainFormVisible = false;
