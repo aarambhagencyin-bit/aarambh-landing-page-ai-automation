@@ -861,18 +861,128 @@ function initGoogleBadge() {
   slot.appendChild(badge);
 }
 
+// 9. AI CHATBOT SHOWCASE TABS
+function initChatbotShowcase() {
+  const section = $("chatbot-showcase");
+  if (!section) return;
+
+  const tabs = Array.from(section.querySelectorAll(".showcase-tab"));
+  const panels = Array.from(section.querySelectorAll(".showcase-panel"));
+  const captionEl = $("showcase-caption");
+  const replayBtn = $("showcase-replay-btn");
+  if (!tabs.length || !panels.length) return;
+
+  const CAPTIONS = {
+    clinic: "Clinic · Treatment pricing, slot booking, reminders & Google reviews",
+    "real-estate": "Real Estate · Flat matching, brochure delivery, site visits & reminders",
+    ecommerce: "E-commerce · Product recommendations, COD answers, payment links & reviews"
+  };
+
+  let activeDemo = "clinic";
+  let sectionInView = true;
+
+  function postToPanel(panel, payload) {
+    if (!panel) return;
+    const frame = panel.querySelector("iframe");
+    if (!frame || !frame.contentWindow) return;
+    try {
+      frame.contentWindow.postMessage(payload, "*");
+    } catch (err) {}
+  }
+
+  function syncPanels() {
+    panels.forEach((panel) => {
+      const isMatch = panel.getAttribute("data-demo") === activeDemo;
+      panel.hidden = !isMatch;
+      panel.classList.toggle("is-active", isMatch);
+      postToPanel(panel, { type: "showcase-visibility", active: isMatch && sectionInView });
+    });
+  }
+
+  function selectTab(demoId, shouldFocus) {
+    if (!demoId || demoId === activeDemo) {
+      if (shouldFocus) {
+        const currentTab = tabs.find((t) => t.getAttribute("data-demo") === activeDemo);
+        if (currentTab) currentTab.focus();
+      }
+      return;
+    }
+
+    activeDemo = demoId;
+
+    tabs.forEach((tab) => {
+      const isMatch = tab.getAttribute("data-demo") === activeDemo;
+      tab.classList.toggle("active", isMatch);
+      tab.setAttribute("aria-selected", isMatch ? "true" : "false");
+      tab.setAttribute("tabindex", isMatch ? "0" : "-1");
+      if (isMatch && shouldFocus) tab.focus();
+    });
+
+    if (captionEl && CAPTIONS[activeDemo]) {
+      captionEl.textContent = CAPTIONS[activeDemo];
+    }
+
+    syncPanels();
+  }
+
+  tabs.forEach((tab, index) => {
+    tab.addEventListener("click", () => {
+      selectTab(tab.getAttribute("data-demo"), false);
+    });
+
+    tab.addEventListener("keydown", (e) => {
+      let nextIndex = null;
+      if (e.key === "ArrowRight") nextIndex = (index + 1) % tabs.length;
+      else if (e.key === "ArrowLeft") nextIndex = (index - 1 + tabs.length) % tabs.length;
+      else if (e.key === "Home") nextIndex = 0;
+      else if (e.key === "End") nextIndex = tabs.length - 1;
+
+      if (nextIndex !== null) {
+        e.preventDefault();
+        selectTab(tabs[nextIndex].getAttribute("data-demo"), true);
+      }
+    });
+  });
+
+  panels.forEach((panel) => {
+    const frame = panel.querySelector("iframe");
+    if (frame) {
+      frame.addEventListener("load", () => {
+        const isMatch = panel.getAttribute("data-demo") === activeDemo;
+        postToPanel(panel, { type: "showcase-visibility", active: isMatch && sectionInView });
+      });
+    }
+  });
+
+  if (replayBtn) {
+    replayBtn.addEventListener("click", () => {
+      const activePanel = panels.find((p) => p.getAttribute("data-demo") === activeDemo);
+      postToPanel(activePanel, { type: "showcase-replay" });
+    });
+  }
+
+  if ("IntersectionObserver" in window) {
+    sectionInView = false;
+    new IntersectionObserver((entries) => {
+      sectionInView = entries[0].isIntersecting;
+      syncPanels();
+    }, { threshold: 0.15 }).observe(section);
+  }
+}
+
 // 10. INIT ON READY
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 document.addEventListener("DOMContentLoaded", () => {
   initGoogleBadge();
+  initChatbotShowcase();
 
   const scrollToHeroForm = (e) => {
     const formTop = $("form-top");
     if (!formTop) return;
     e.preventDefault();
     formTop.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth", block: "start" });
-    const firstInput = formTop.querySelector('input[name="full_name"]');
+    const firstInput = formTop.querySelector('.form-step.active input:not([type="hidden"])') || formTop.querySelector('input[name="full_name"]');
     if (firstInput) {
       let focused = false;
       const doFocus = () => {
@@ -890,8 +1000,8 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   };
 
-  [$("header-cta-btn"), $("hero-cta-btn")].forEach((btn) => {
-    if (btn) btn.addEventListener("click", scrollToHeroForm);
+  document.querySelectorAll('a[href="#form-top"]').forEach((btn) => {
+    btn.addEventListener("click", scrollToHeroForm);
   });
   if ($("hero-trust")) $("hero-trust").textContent = TRUST_LINE_TEXT;
   if ($("hero-trust-strip") && !TRUST_LINE_TEXT) $("hero-trust-strip").style.display = "none";
