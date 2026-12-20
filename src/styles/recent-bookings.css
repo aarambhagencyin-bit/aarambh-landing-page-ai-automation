@@ -1,0 +1,118 @@
+/* ==========================================================================
+   Recent Bookings Notification Pill
+   Top-center horizontal white banner matching reference design
+   ========================================================================== */
+
+.rb-banner {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  z-index: 1200;
+  box-sizing: border-box;
+  width: calc(100% - 40px);
+  max-width: 550px;
+  min-height: 52px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #FFFFFF;
+  border: 1.5px solid rgba(17, 24, 39, 0.45);
+  border-radius: 17px;
+  box-shadow: 0 8px 24px rgba(11, 31, 58, 0.14);
+  font-family: var(--font-body, "Inter", system-ui, -apple-system, sans-serif);
+  font-size: 15.5px;
+  line-height: 1.4;
+  text-align: center;
+  opacity: 0;
+  transform: translate(-50%, 8px);
+  pointer-events: none;
+  transition: opacity 350ms ease-out, transform 350ms ease-out;
+  will-change: opacity, transform;
+}
+
+.rb-banner.rb-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+  pointer-events: auto;
+}
+
+.rb-banner.rb-exiting {
+  opacity: 0;
+  transform: translate(-50%, -8px);
+  pointer-events: none;
+  transition: opacity 320ms ease-in, transform 320ms ease-in;
+}
+
+.rb-text {
+  margin: 0;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  color: #20202A;
+  font-weight: 500;
+  overflow-wrap: break-word;
+}
+
+.rb-name,
+.rb-city {
+  font-weight: 600;
+  color: #2563A6;
+}
+
+.rb-middle {
+  font-weight: 500;
+  color: #20202A;
+}
+
+.rb-time-wrap {
+  white-space: nowrap;
+}
+
+.rb-time-wrap[hidden] {
+  display: none;
+}
+
+.rb-time-sep {
+  font-weight: 600;
+  color: rgba(32, 32, 42, 0.45);
+}
+
+.rb-time {
+  font-weight: 600;
+  font-size: 0.92em;
+  color: rgba(32, 32, 42, 0.68);
+}
+
+@media (min-width: 768px) {
+  .rb-banner {
+    top: 35px;
+    width: fit-content;
+    min-width: min(550px, calc(100% - 40px));
+    max-width: calc(100% - 40px);
+    min-height: 58px;
+    padding: 12px 24px;
+    border-radius: 19px;
+    font-size: 16px;
+  }
+
+  .rb-text {
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 375px) {
+  .rb-banner {
+    padding: 12px 14px;
+    font-size: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rb-banner,
+  .rb-banner.rb-visible,
+  .rb-banner.rb-exiting {
+    transform: translate(-50%, 0);
+    transition: opacity 200ms linear;
+  }
+}
