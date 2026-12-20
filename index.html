@@ -28,7 +28,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 
   <!-- Single Consolidated Stylesheet -->
-  <link rel="stylesheet" href="style.css?v=21">
+  <link rel="stylesheet" href="style.css?v=26">
+  <link rel="stylesheet" href="src/styles/recent-bookings.css?v=9">
 
   <!-- FAQPage Structured Data -->
   <script type="application/ld+json">
@@ -109,6 +110,13 @@ fbq('track', 'PageView');
 <noscript><img height="1" width="1" style="display:none" alt=""
   src="https://www.facebook.com/tr?id=1740121744339013&ev=PageView&noscript=1"/></noscript>
 <!-- End Meta Pixel Code -->
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "ztha2x43aj");
+</script>
 </head>
 <body>
 
@@ -417,6 +425,131 @@ fbq('track', 'PageView');
     </section>
 
     <!-- =====================================================================
+         1B. AI CHATBOT SHOWCASE (#F5F7FA Background, Navy/White/Red Accents)
+         ===================================================================== -->
+    <section class="section showcase-section" id="chatbot-showcase" aria-labelledby="showcase-heading">
+      <div class="container">
+
+        <div class="section-header text-center showcase-header">
+          <span class="showcase-kicker">
+            <span class="showcase-live-dot" aria-hidden="true"></span>
+            Live AI Chatbot Demos
+          </span>
+          <h2 id="showcase-heading" class="section-title">One AI Assistant. Different Business Needs.</h2>
+          <p class="section-subtitle showcase-subtitle">
+            See how the same WhatsApp AI assistant replies in seconds, qualifies leads, and handles bookings or orders automatically.
+          </p>
+        </div>
+
+        <div class="showcase-controls">
+          <div class="showcase-tablist" role="tablist" aria-label="Choose a business type demo">
+            <button
+              type="button"
+              class="showcase-tab active"
+              id="tab-clinic"
+              role="tab"
+              aria-selected="true"
+              aria-controls="panel-clinic"
+              data-demo="clinic"
+              tabindex="0"
+            >
+              <span class="showcase-tab-dot" aria-hidden="true"></span>
+              <span>Clinic</span>
+            </button>
+            <button
+              type="button"
+              class="showcase-tab"
+              id="tab-real-estate"
+              role="tab"
+              aria-selected="false"
+              aria-controls="panel-real-estate"
+              data-demo="real-estate"
+              tabindex="-1"
+            >
+              <span class="showcase-tab-dot" aria-hidden="true"></span>
+              <span>Real Estate</span>
+            </button>
+            <button
+              type="button"
+              class="showcase-tab"
+              id="tab-ecommerce"
+              role="tab"
+              aria-selected="false"
+              aria-controls="panel-ecommerce"
+              data-demo="ecommerce"
+              tabindex="-1"
+            >
+              <span class="showcase-tab-dot" aria-hidden="true"></span>
+              <span>E-commerce</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="showcase-stage">
+          <div class="showcase-frame">
+            <div
+              class="showcase-panel is-active"
+              id="panel-clinic"
+              role="tabpanel"
+              aria-labelledby="tab-clinic"
+              data-demo="clinic"
+            >
+              <iframe
+                class="showcase-iframe"
+                src="demos/clinic.html"
+                title="Clinic AI chatbot demo"
+                scrolling="no"
+              ></iframe>
+            </div>
+
+            <div
+              class="showcase-panel"
+              id="panel-real-estate"
+              role="tabpanel"
+              aria-labelledby="tab-real-estate"
+              data-demo="real-estate"
+              hidden
+            >
+              <iframe
+                class="showcase-iframe"
+                src="demos/real-estate.html"
+                title="Real estate AI chatbot demo"
+                scrolling="no"
+              ></iframe>
+            </div>
+
+            <div
+              class="showcase-panel"
+              id="panel-ecommerce"
+              role="tabpanel"
+              aria-labelledby="tab-ecommerce"
+              data-demo="ecommerce"
+              hidden
+            >
+              <iframe
+                class="showcase-iframe"
+                src="demos/ecommerce.html"
+                title="E-commerce AI chatbot demo"
+                scrolling="no"
+              ></iframe>
+            </div>
+          </div>
+
+          <div class="showcase-meta-bar">
+            <span class="showcase-caption" id="showcase-caption">
+              Clinic · Treatment pricing, slot booking, reminders &amp; Google reviews
+            </span>
+            <button type="button" class="showcase-replay-btn" id="showcase-replay-btn" aria-label="Replay current chatbot demo">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+              <span>Replay</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =====================================================================
          2. PROBLEMS (White Background)
          ===================================================================== -->
     <section class="section problems-section" id="problems" aria-labelledby="problems-heading">
@@ -502,7 +635,7 @@ fbq('track', 'PageView');
         </ol>
 
         <div class="section-cta-wrap text-center">
-          <a href="#form" class="btn btn-cta">Book My Free Call</a>
+          <a href="#form-top" class="btn btn-cta">Book My Free Call</a>
         </div>
 
       </div>
@@ -621,7 +754,7 @@ fbq('track', 'PageView');
             </ul>
 
             <div class="pricing-card-footer">
-              <a href="#form" class="btn btn-cta pricing-btn">Book My Free Call</a>
+              <a href="#form-top" class="btn btn-cta pricing-btn">Book My Free Call</a>
             </div>
           </article>
 
@@ -642,7 +775,7 @@ fbq('track', 'PageView');
             </ul>
 
             <div class="pricing-card-footer">
-              <a href="#form" class="btn btn-outline-navy pricing-btn">Book My Free Call</a>
+              <a href="#form-top" class="btn btn-outline-navy pricing-btn">Book My Free Call</a>
             </div>
           </article>
 
@@ -661,7 +794,7 @@ fbq('track', 'PageView');
             </ul>
 
             <div class="pricing-card-footer">
-              <a href="#form" class="btn btn-outline-navy pricing-btn">Book My Free Call</a>
+              <a href="#form-top" class="btn btn-outline-navy pricing-btn">Book My Free Call</a>
             </div>
           </article>
 
@@ -1012,7 +1145,7 @@ fbq('track', 'PageView');
           <h2 id="final-cta-heading" class="final-cta-title">Stop losing leads. Start with a free call.</h2>
           <p class="final-cta-desc">In 30 minutes we find where you lose leads and show what AI can fix first.</p>
           <div class="final-cta-actions">
-            <a href="#form" class="btn btn-cta btn-lg" id="final-cta-btn">Book My Free Call</a>
+            <a href="#form-top" class="btn btn-cta btn-lg" id="final-cta-btn">Book My Free Call</a>
           </div>
         </div>
       </div>
@@ -1081,7 +1214,7 @@ fbq('track', 'PageView');
           <span class="sticky-urgency-sep" id="sticky-urgency-sep" aria-hidden="true">·</span>
           <span class="sticky-slots" id="sticky-slots">Only 2 slots left</span>
         </div>
-        <a href="#form" class="btn btn-cta btn-sticky" id="sticky-audit-btn">
+        <a href="#form-top" class="btn btn-cta btn-sticky" id="sticky-audit-btn">
           Book My Free Call
         </a>
       </div>
@@ -1089,7 +1222,7 @@ fbq('track', 'PageView');
   </div>
 
   <!-- Vanilla JavaScript -->
-  <script src="script.js?v=12"></script>
-  <script src="recent-activity.js" defer></script>
+  <script src="script.js?v=14"></script>
+  <script src="src/components/RecentBookingsNotification.js?v=4" defer></script>
 </body>
 </html>
