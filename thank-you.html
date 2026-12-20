@@ -79,7 +79,7 @@
           <p class="ty-eyebrow" id="ty-eyebrow">REQUEST RECEIVED</p>
           <h1 class="ty-title" id="ty-title">Thank you! You're on our list.</h1>
           <p class="ty-lead" id="ty-lead">
-            Our team will review your business and call you on WhatsApp within 1 working day with 3 ideas to stop losing leads. We've also sent a confirmation to your email.
+            Our team will review your business and call you on WhatsApp within 1 working day with 3 ideas to get you more customers. We've also sent a confirmation to your email.
           </p>
 
           <div class="ty-actions">
@@ -116,7 +116,7 @@
               <li class="ty-step">
                 <span class="ty-step-num" aria-hidden="true">3</span>
                 <div class="ty-step-body">
-                  <span class="ty-step-label">You get 3 ways to fix where you lose leads</span>
+                  <span class="ty-step-label">You get 3 ways to improve your ads</span>
                   <span class="ty-step-time">On the 30-minute call</span>
                 </div>
               </li>
@@ -196,7 +196,7 @@
         let hasEmail = false;
         try { hasEmail = !!(JSON.parse(sessionStorage.getItem("aarambh_am") || "{}").em); } catch (e) {}
         if (!pendingLead && !hasEmail && lead) {
-          lead.textContent = "Our team will review your business and call you on WhatsApp within 1 working day with 3 ideas to stop losing leads.";
+          lead.textContent = "Our team will review your business and call you on WhatsApp within 1 working day with 3 ideas to get you more customers.";
         }
 
         // Meta Pixel: Lead event. Fires only for a real submitted form (needs the event_id saved by script.js)
@@ -210,7 +210,7 @@
           try { lastTracked = sessionStorage.getItem("aarambh_lead_tracked_id") || ""; } catch (e) {}
           if (lastTracked !== eventId) {
             fbq("track", "Lead",
-              { content_name: niche, service: "ai_automation", page_url: window.location.href },
+              { content_name: niche, service: "meta_ads", page_url: window.location.href },
               { eventID: eventId });
             try { sessionStorage.setItem("aarambh_lead_tracked_id", eventId); } catch (e) {}
           }
